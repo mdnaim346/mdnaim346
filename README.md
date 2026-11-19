@@ -43,6 +43,18 @@
 
 ## 📌 Featured Projects
 
+### 🏭 Akboria ERP (Current, Professional)
+
+* Odoo 19 ERP for a multi-company food manufacturing & distribution group (bread, biscuit, sweets, flour) at Betopia Group, 200+ commits since Aug 2026
+* Manufacturing: batch planning with capacity check, two-stage (semi-finished) production with lot traceability, QC, packaging BOM, material requisition, yield and cost variance
+* REST APIs for the sales and delivery mobile apps: dealer demand approvals, order pipeline with zone > territory > manager drill-down
+* Dealer sales reports and management dashboards
+* Role-based access, multi-company rules, automated tests
+
+**Tech:** Odoo 19, Python ORM, OWL JS, QWeb, PostgreSQL, REST API, Playwright
+
+---
+
 ### 🤖 Copilot Agent (Current Project)
 
 <img src="images/copilot-agent.png" alt="Copilot Agent" />

@@ -55,6 +55,18 @@
 
 ---
 
+### 📱 Smart Manufacturing Control (Current)
+
+* Flutter mobile app (Android, iOS, web) for the factory floor, on top of an Odoo 19 manufacturing backend
+* Managers plan production from the phone: demand, batch plan with capacity check, semi product orders, manufacturing and work orders, stock by lot
+* Material requisition (submit, approve, issue, receive) and QC decisions
+* Uses Odoo's standard web API only; every action is re-checked by the server (access rights, company rules)
+* Tested end to end against a real backend; unit and widget tests
+
+**Tech:** Flutter, Dart, Riverpod, go_router, dio, Odoo 19, Python, PostgreSQL
+
+---
+
 ### 🤖 Copilot Agent (Current Project)
 
 <img src="images/copilot-agent.png" alt="Copilot Agent" />

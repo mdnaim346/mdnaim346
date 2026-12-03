@@ -1,8 +1,9 @@
 name: Update README with Dynamic Data
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
+  # OLD: ran every 6 hours but had nothing to update; stats now come from profile-stats.yml
+  # schedule:
+  #   - cron: '0 */6 * * *'  # Every 6 hours
   workflow_dispatch:
 
 jobs:

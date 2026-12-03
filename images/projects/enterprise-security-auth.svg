@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Enterprise Security Authentication">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#4a1620"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.32" r="0.55">
+      <stop offset="0" stop-color="#f87171" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f87171" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+    <g transform="translate(800 250)">
+      <rect x="-80" y="-80" width="160" height="160" rx="36" fill="#f87171"/>
+      <g fill="#ffffff"><path d="M0 -44 L38 -30 L38 2 C38 24 20 38 0 46 C-20 38 -38 24 -38 2 L-38 -30 Z"/><path d="M-14 2 L-3 13 L17 -9" fill="none" stroke="#4a1620" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <text x="800" y="385" font-size="28" font-weight="700" letter-spacing="6" fill="#f87171" text-anchor="middle">SECURITY</text>
+    <text x="800" y="470" font-size="80" font-weight="800" fill="#ffffff" text-anchor="middle">Enterprise Security</text>
+    <text x="800" y="562" font-size="80" font-weight="800" fill="#ffffff" text-anchor="middle">Authentication</text>
+    <text x="800" y="632" font-size="34" fill="#cbd5e1" text-anchor="middle">OTP login, sessions and audit trail</text>
+    <rect x="470" y="702" width="150" height="50" rx="25" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/><text x="545" y="736" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">Odoo 17</text><rect x="636" y="702" width="134" height="50" rx="25" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/><text x="703" y="736" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">Python</text><rect x="786" y="702" width="104" height="50" rx="25" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/><text x="838" y="736" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">QWeb</text><rect x="906" y="702" width="104" height="50" rx="25" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/><text x="958" y="736" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">SCSS</text><rect x="1026" y="702" width="104" height="50" rx="25" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/><text x="1078" y="736" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">Mail</text>
+  </g>
+  <rect x="0" y="892" width="1600" height="8" fill="#f87171"/>
+</svg>

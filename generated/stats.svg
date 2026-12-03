@@ -10,7 +10,7 @@
   <text x="25" y="35" class="title">NaimReza&#x27;s GitHub Stats</text>
   <circle cx="31" cy="63" r="3.5" fill="#2dd4bf"/>
   <text x="44" y="68" class="label">Commits (last year)</text>
-  <text x="290" y="68" class="value" text-anchor="end">146</text>
+  <text x="290" y="68" class="value" text-anchor="end">147</text>
   <circle cx="31" cy="85" r="3.5" fill="#2dd4bf"/>
   <text x="44" y="90" class="label">Pull requests</text>
   <text x="290" y="90" class="value" text-anchor="end">2</text>
@@ -30,7 +30,7 @@
     <circle r="52" fill="none" stroke="#1e293b" stroke-width="8"/>
     <circle r="52" fill="none" stroke="#2dd4bf" stroke-width="8" stroke-linecap="round"
             stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90)" opacity="0.9"/>
-    <text y="8" class="big" text-anchor="middle">800</text>
+    <text y="8" class="big" text-anchor="middle">801</text>
     <text y="30" class="small" text-anchor="middle">contributions</text>
   </g>
 </svg>

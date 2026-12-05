@@ -53,72 +53,19 @@
 
 ## 📌 Featured Projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/projects/akboria-erp.svg" alt="Akboria ERP"/>
-      <h3>🏭 Akboria ERP <sub>Current · Professional</sub></h3>
-      <p>Production Odoo 19 ERP for a multi-company food manufacturing and distribution group: multi-step production with lot traceability, parallel manufacturing orders, quality control, material requisition, yield and cost variance, and REST APIs for the sales and delivery apps.</p>
-      <p><b>Tech:</b> Odoo 19 · Python ORM · OWL JS · QWeb · PostgreSQL · REST API</p>
-      <p><i>Private client code</i></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/SchoolManagement--ODOO-"><img src="images/projects/school-management.svg" alt="School Management"/></a>
-      <h3>🏫 School Management <sub>New</sub></h3>
-      <p>Complete school ERP in one Odoo 19 module: admissions, daily attendance, exams with GPA results and report cards, promotion, notice board, SMS to guardians, a parent portal and an OWL dashboard. 41 automated tests.</p>
-      <p><b>Tech:</b> Odoo 19 · Python · OWL JS · QWeb · PostgreSQL</p>
-      <p><a href="https://github.com/mdnaim346/SchoolManagement--ODOO-">View repository →</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/projects/smart-manufacturing-control.svg" alt="Smart Manufacturing Control"/>
-      <h3>📱 Smart Manufacturing Control <sub>Current</sub></h3>
-      <p>Flutter app (Android, iOS, web) for the factory floor on an Odoo 19 backend: demand, batch plans with capacity check, manufacturing and work orders, stock by lot, material requisition and quality control decisions.</p>
-      <p><b>Tech:</b> Flutter · Dart · Riverpod · Odoo 19 · Python · PostgreSQL</p>
-      <p><i>Private client code</i></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/Online-Training-Academy"><img src="images/projects/online-training-academy.svg" alt="Online Training Academy"/></a>
-      <h3>🎓 Online Training Academy</h3>
-      <p>Training management platform: courses, trainers, enrollment, attendance, Stripe payments, certificates, a student portal, QWeb PDF reports and an OWL KPI dashboard.</p>
-      <p><b>Tech:</b> Odoo 17 · Python ORM · OWL JS · QWeb · REST API · Stripe</p>
-      <p><a href="https://github.com/mdnaim346/Online-Training-Academy">View repository →</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/Copilot-Agents"><img src="images/projects/copilot-agent.svg" alt="AI Copilot Agent"/></a>
-      <h3>🤖 AI Copilot Agent</h3>
-      <p>Business assistant inside Odoo: a FastAPI service detects the intent of a question and Odoo answers from live data such as customers, products, invoices and sales.</p>
-      <p><b>Tech:</b> Python · FastAPI · Odoo · REST API</p>
-      <p><a href="https://github.com/mdnaim346/Copilot-Agents">View repository →</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/Smart-Inventory-System"><img src="images/projects/smart-inventory.svg" alt="Smart Inventory"/></a>
-      <h3>📦 AI-Powered Smart Inventory</h3>
-      <p>Monitors stock, detects low stock early, creates restock purchase orders from the preferred vendor automatically and shows predicted demand and risk on an OWL dashboard.</p>
-      <p><b>Tech:</b> Odoo 17 · Python ORM · OWL JS · QWeb · PostgreSQL</p>
-      <p><a href="https://github.com/mdnaim346/Smart-Inventory-System">View repository →</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/Mini-Messenger-App"><img src="images/projects/mini-messenger.svg" alt="Real-time Mini Messenger"/></a>
-      <h3>💬 Real-time Mini Messenger</h3>
-      <p>WhatsApp-style chat inside Odoo with one-to-one and group conversations; new messages arrive instantly through the Odoo bus.</p>
-      <p><b>Tech:</b> Odoo 17 · Python · OWL JS · Bus</p>
-      <p><a href="https://github.com/mdnaim346/Mini-Messenger-App">View repository →</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/mdnaim346/Enterprise-Security-Authentication"><img src="images/projects/enterprise-security-auth.svg" alt="Enterprise Security Authentication"/></a>
-      <h3>🔐 Enterprise Security Authentication</h3>
-      <p>OTP login, failed login tracking, active session tracking, an audit log, email alerts and a security test console for Odoo administrators.</p>
-      <p><b>Tech:</b> Odoo 17 · Python · QWeb · SCSS</p>
-      <p><a href="https://github.com/mdnaim346/Enterprise-Security-Authentication">View repository →</a></p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+
+<img src="generated/projects/akboria-erp.svg" width="49%" alt="Akboria ERP"/> <a href="https://github.com/mdnaim346/SchoolManagement--ODOO-"><img src="generated/projects/school-management.svg" width="49%" alt="School Management"/></a>
+
+<img src="generated/projects/smart-manufacturing-control.svg" width="49%" alt="Smart Manufacturing Control"/> <a href="https://github.com/mdnaim346/Online-Training-Academy"><img src="generated/projects/online-training-academy.svg" width="49%" alt="Online Training Academy"/></a>
+
+<a href="https://github.com/mdnaim346/Copilot-Agents"><img src="generated/projects/copilot-agent.svg" width="49%" alt="AI Copilot Agent"/></a> <a href="https://github.com/mdnaim346/Smart-Inventory-System"><img src="generated/projects/smart-inventory.svg" width="49%" alt="AI-Powered Smart Inventory"/></a>
+
+<a href="https://github.com/mdnaim346/Mini-Messenger-App"><img src="generated/projects/mini-messenger.svg" width="49%" alt="Real-time Mini Messenger"/></a> <a href="https://github.com/mdnaim346/Enterprise-Security-Authentication"><img src="generated/projects/enterprise-security-auth.svg" width="49%" alt="Enterprise Security Authentication"/></a>
+
+<sub>🔒 Private projects are client work, so the code is not public.</sub>
+
+</div>
 
 ---
 

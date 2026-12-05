@@ -1,7 +1,8 @@
 """Build the profile stat cards as SVG files from the GitHub GraphQL API.
 
 Usage: GITHUB_TOKEN=... GH_USER=mdnaim346 python .github/scripts/generate_stats.py
-Writes generated/stats.svg, generated/languages.svg and generated/contributions.svg.
+Writes generated/stats.svg, generated/languages.svg, generated/contributions.svg
+and one pinned-repo style card per featured project in generated/projects/.
 Only the Python standard library is used, so the workflow needs no install step.
 """
 import datetime as dt
@@ -179,13 +180,151 @@ def contributions_svg(user):
     return card(width, height, 'Contribution Calendar', '\n'.join(body))
 
 
+# Featured projects shown as pinned-repo cards. ``repo`` None means private client work.
+PROJECTS = [
+    {'slug': 'akboria-erp', 'title': 'Akboria ERP', 'repo': None, 'badge': 'Current',
+     'language': ('Python', '#3572A5'),
+     'desc': 'Production Odoo 19 ERP for a food manufacturing group: '
+             'multi-step production, lot tracing, QC and sales APIs.',
+     'tech': 'Odoo 19 · OWL JS · PostgreSQL · REST API'},
+    {'slug': 'school-management', 'title': 'School Management', 'repo': 'SchoolManagement--ODOO-', 'badge': 'New',
+     'desc': 'School ERP on Odoo 19: attendance, exams with GPA, report '
+             'cards, promotion, SMS and a parent portal.',
+     'tech': 'Odoo 19 · OWL JS · QWeb · 41 tests'},
+    {'slug': 'smart-manufacturing-control', 'title': 'Smart Manufacturing Control', 'repo': None, 'badge': 'Current',
+     'language': ('Dart', '#00B4AB'),
+     'desc': 'Flutter app for the factory floor on Odoo 19: batch plans, '
+             'work orders, stock by lot and requisitions.',
+     'tech': 'Flutter · Riverpod · Odoo 19'},
+    {'slug': 'online-training-academy', 'title': 'Online Training Academy', 'repo': 'Online-Training-Academy',
+     'desc': 'Training platform: courses, enrollment, attendance, Stripe payments, '
+             'certificates and a student portal.',
+     'tech': 'Odoo 17 · OWL JS · QWeb · Stripe'},
+    {'slug': 'copilot-agent', 'title': 'AI Copilot Agent', 'repo': 'Copilot-Agents',
+     'desc': 'Business assistant inside Odoo: a FastAPI service detects intent and Odoo '
+             'answers from live ERP data.',
+     'tech': 'Python · FastAPI · Odoo'},
+    {'slug': 'smart-inventory', 'title': 'AI-Powered Smart Inventory', 'repo': 'Smart-Inventory-System',
+     'desc': 'Spots low stock early, creates restock purchase orders on '
+             'its own and shows demand risk on a dashboard.',
+     'tech': 'Odoo 17 · OWL JS · Purchase'},
+    {'slug': 'mini-messenger', 'title': 'Real-time Mini Messenger', 'repo': 'Mini-Messenger-App',
+     'desc': 'WhatsApp-style chat inside Odoo: one-to-one and group '
+             'chats, delivered instantly through the bus.',
+     'tech': 'Odoo 17 · OWL JS · Bus'},
+    {'slug': 'enterprise-security-auth', 'title': 'Enterprise Security Auth', 'repo': 'Enterprise-Security-Authentication',
+     'desc': 'OTP login, failed login and session tracking, an audit log and a security '
+             'test console for administrators.',
+     'tech': 'Odoo 17 · QWeb · SCSS'},
+]
+
+ICON_REPO = ('M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5'
+             'h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1'
+             'v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1'
+             '-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z')
+ICON_LOCK = ('M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 '
+             '2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25'
+             '.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z')
+ICON_STAR = ('M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751'
+             '.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 '
+             '.416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z')
+ICON_FORK = ('M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 '
+             '0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 '
+             '1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 '
+             '8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z')
+BADGE_COLORS = {'Current': ('#0f766e', '#ccfbf1'), 'New': ('#7c3aed', '#ede9fe')}
+
+
+def fetch_repos(names):
+    names = [name for name in names if name]
+    if not names:
+        return {}
+    fields = ' '.join(
+        f'r{i}: repository(owner: $login, name: "{name}") '
+        '{ name stargazerCount forkCount primaryLanguage { name color } }'
+        for i, name in enumerate(names)
+    )
+    request = urllib.request.Request(
+        'https://api.github.com/graphql',
+        data=json.dumps({'query': f'query($login: String!) {{ {fields} }}', 'variables': {'login': USER}}).encode(),
+        headers={'Authorization': f'bearer {TOKEN}', 'Content-Type': 'application/json'},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.load(response)
+    return {repo['name']: repo for repo in (payload.get('data') or {}).values() if repo}
+
+
+def wrap(text, limit):
+    lines, line = [], ''
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > limit:
+            lines.append(line)
+            line = word
+        else:
+            line = f'{line} {word}'.strip()
+    return lines + ([line] if line else [])
+
+
+def project_svg(project, repo):
+    width, height = 400, 150
+    private = project['repo'] is None
+    if repo and repo.get('primaryLanguage'):
+        language = (repo['primaryLanguage']['name'], repo['primaryLanguage']['color'] or MUTED)
+    else:
+        language = project.get('language', ('Python', '#3572A5'))
+    lines = wrap(project['desc'], 58)[:2]
+    if len(wrap(project['desc'], 58)) > 2:
+        lines[-1] = lines[-1].rstrip('.,') + '…'
+    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(project['title'])}">
+  <style>
+    .t {{ font: 600 16px {FONT}; fill: {TITLE}; }}
+    .d {{ font: 400 13px {FONT}; fill: {TEXT}; }}
+    .m {{ font: 400 12px {FONT}; fill: {MUTED}; }}
+    .b {{ font: 700 10.5px {FONT}; }}
+  </style>
+  <rect x="0.5" y="0.5" rx="8" width="{width - 1}" height="{height - 1}" fill="{BG}" stroke="{BORDER}"/>
+  <path transform="translate(20 20)" fill="{MUTED}" d="{ICON_LOCK if private else ICON_REPO}"/>
+  <text x="44" y="33" class="t">{escape(project['title'])}</text>"""]
+    badge = project.get('badge')
+    if badge:
+        bg, fg = BADGE_COLORS.get(badge, (BORDER, TEXT))
+        bw = 12 + 6.6 * len(badge)
+        parts.append(f'  <rect x="{width - 20 - bw:.1f}" y="18" width="{bw:.1f}" height="20" rx="10" fill="{bg}"/>'
+                     f'<text x="{width - 20 - bw / 2:.1f}" y="32" class="b" fill="{fg}" text-anchor="middle">{badge}</text>')
+    for index, line in enumerate(lines):
+        parts.append(f'  <text x="20" y="{62 + index * 19}" class="d">{escape(line)}</text>')
+    parts.append(f'  <text x="20" y="{62 + len(lines) * 19 + 4}" class="m">{escape(project["tech"])}</text>')
+    y = height - 18
+    parts.append(f'  <circle cx="26" cy="{y - 4}" r="6" fill="{language[1]}"/>'
+                 f'<text x="38" y="{y}" class="m">{escape(language[0])}</text>')
+    x = 38 + 7.2 * len(language[0]) + 22
+    if private:
+        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_LOCK}"/>'
+                     f'<text x="{x + 18:.0f}" y="{y}" class="m">Private client work</text>')
+    else:
+        stars = repo['stargazerCount'] if repo else 0
+        forks = repo['forkCount'] if repo else 0
+        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_STAR}"/>'
+                     f'<text x="{x + 18:.0f}" y="{y}" class="m">{stars}</text>')
+        x += 18 + 8 * len(str(stars)) + 18
+        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_FORK}"/>'
+                     f'<text x="{x + 18:.0f}" y="{y}" class="m">{forks}</text>')
+    parts.append('</svg>\n')
+    return '\n'.join(parts)
+
+
 def main():
     user = fetch()
     OUT.mkdir(exist_ok=True)
     (OUT / 'stats.svg').write_text(stats_svg(user), encoding='utf-8')
     (OUT / 'languages.svg').write_text(languages_svg(user), encoding='utf-8')
     (OUT / 'contributions.svg').write_text(contributions_svg(user), encoding='utf-8')
-    print('Wrote', ', '.join(sorted(p.name for p in OUT.glob('*.svg'))))
+    repos = fetch_repos([project['repo'] for project in PROJECTS])
+    (OUT / 'projects').mkdir(exist_ok=True)
+    for project in PROJECTS:
+        svg = project_svg(project, repos.get(project['repo']))
+        (OUT / 'projects' / f"{project['slug']}.svg").write_text(svg, encoding='utf-8')
+    print('Wrote', ', '.join(sorted(p.name for p in OUT.rglob('*.svg'))))
 
 
 if __name__ == '__main__':

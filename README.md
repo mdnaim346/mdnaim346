@@ -69,6 +69,16 @@
 
 ---
 
+## 📈 Activity Graph
+
+<div align="center">
+
+<img src="generated/activity.svg" width="100%" alt="Contribution activity graph for the last 31 days"/>
+
+</div>
+
+---
+
 ## 📊 GitHub Stats
 
 <div align="center">

@@ -1,7 +1,8 @@
 """Build the profile stat cards as SVG files from the GitHub GraphQL API.
 
 Usage: GITHUB_TOKEN=... GH_USER=mdnaim346 python .github/scripts/generate_stats.py
-Writes generated/stats.svg, generated/languages.svg, generated/contributions.svg
+Writes generated/stats.svg, generated/languages.svg, generated/contributions.svg,
+generated/activity.svg (31 day line graph)
 and one pinned-repo style card per featured project in generated/projects/.
 Only the Python standard library is used, so the workflow needs no install step.
 """
@@ -313,12 +314,61 @@ def project_svg(project, repo):
     return '\n'.join(parts)
 
 
+def activity_svg(user, days=31):
+    """Line graph of daily contributions for the last ``days`` days."""
+    all_days = [d for week in user['contributionsCollection']['contributionCalendar']['weeks']
+                for d in week['contributionDays']]
+    points = [(dt.date.fromisoformat(d['date']), d['contributionCount']) for d in all_days][-days:]
+    width, height = 1000, 340
+    left, right, top, bottom = 60, 30, 60, 60
+    plot_w, plot_h = width - left - right, height - top - bottom
+    peak = max((count for _date, count in points), default=0)
+    step = max(1, -(-peak // 4))
+    y_max = step * 4 or 4
+
+    def px(index):
+        return left + plot_w * index / max(1, len(points) - 1)
+
+    def py(count):
+        return top + plot_h - plot_h * count / y_max
+
+    body = [f'  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{TITLE}" stop-opacity="0.35"/>'
+            f'<stop offset="1" stop-color="{TITLE}" stop-opacity="0"/></linearGradient></defs>']
+    for tick in range(5):
+        value = step * tick
+        y = py(value)
+        body.append(f'  <line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{BORDER}" stroke-dasharray="4 4"/>')
+        body.append(f'  <text x="{left - 12}" y="{y + 4:.1f}" class="small" text-anchor="end">{value}</text>')
+    for index, (date, _count) in enumerate(points):
+        x = px(index)
+        if index % 2 == 0 or index == len(points) - 1:
+            body.append(f'  <line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top + plot_h}" stroke="{BORDER}" stroke-opacity="0.45"/>')
+            body.append(f'  <text x="{x:.1f}" y="{top + plot_h + 20}" class="small" text-anchor="middle">{date.day}</text>')
+    body.append(f'  <line x1="{left}" y1="{top + plot_h}" x2="{width - right}" y2="{top + plot_h}" stroke="{MUTED}" stroke-opacity="0.6"/>')
+    line = ' '.join(f'{px(i):.1f},{py(c):.1f}' for i, (_d, c) in enumerate(points))
+    area = f'{px(0):.1f},{top + plot_h} {line} {px(len(points) - 1):.1f},{top + plot_h}'
+    body.append(f'  <polygon points="{area}" fill="url(#area)"/>')
+    body.append(f'  <polyline points="{line}" fill="none" stroke="{TITLE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
+    for index, (date, count) in enumerate(points):
+        body.append(f'  <circle cx="{px(index):.1f}" cy="{py(count):.1f}" r="4.5" fill="{BG}" stroke="{TITLE}" stroke-width="2.5">'
+                    f'<title>{count} on {date:%d %b %Y}</title></circle>')
+    first, last = points[0][0], points[-1][0]
+    total = sum(count for _date, count in points)
+    body.append(f'  <text x="{width - right}" y="35" class="small" text-anchor="end">{first:%d %b} – {last:%d %b %Y} · {fmt(total)} contributions</text>')
+    body.append(f'  <text x="{left + plot_w / 2:.0f}" y="{height - 14}" class="small" text-anchor="middle">Days</text>')
+    body.append(f'  <text x="18" y="{top + plot_h / 2:.0f}" class="small" text-anchor="middle" '
+                f'transform="rotate(-90 18 {top + plot_h / 2:.0f})">Contributions</text>')
+    return card(width, height, f"{user['name'] or USER}'s Contribution Graph", '\n'.join(body))
+
+
 def main():
     user = fetch()
     OUT.mkdir(exist_ok=True)
     (OUT / 'stats.svg').write_text(stats_svg(user), encoding='utf-8')
     (OUT / 'languages.svg').write_text(languages_svg(user), encoding='utf-8')
     (OUT / 'contributions.svg').write_text(contributions_svg(user), encoding='utf-8')
+    (OUT / 'activity.svg').write_text(activity_svg(user), encoding='utf-8')
     repos = fetch_repos([project['repo'] for project in PROJECTS])
     (OUT / 'projects').mkdir(exist_ok=True)
     for project in PROJECTS:

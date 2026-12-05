@@ -52,8 +52,8 @@
   <line x1="970.0" y1="60" x2="970.0" y2="280" stroke="#1e293b" stroke-opacity="0.45"/>
   <text x="970.0" y="300" class="small" text-anchor="middle">5</text>
   <line x1="60" y1="280" x2="970" y2="280" stroke="#94a3b8" stroke-opacity="0.6"/>
-  <polygon points="60.0,280 60.0,273.9 90.3,280.0 120.7,280.0 151.0,267.8 181.3,194.4 211.7,194.4 242.0,188.3 272.3,267.8 302.7,280.0 333.0,231.1 363.3,243.3 393.7,225.0 424.0,280.0 454.3,225.0 484.7,261.7 515.0,280.0 545.3,249.4 575.7,212.8 606.0,231.1 636.3,194.4 666.7,280.0 697.0,176.1 727.3,280.0 757.7,170.0 788.0,176.1 818.3,78.3 848.7,200.6 879.0,194.4 909.3,261.7 939.7,280.0 970.0,267.8 970.0,280" fill="url(#area)"/>
-  <polyline points="60.0,273.9 90.3,280.0 120.7,280.0 151.0,267.8 181.3,194.4 211.7,194.4 242.0,188.3 272.3,267.8 302.7,280.0 333.0,231.1 363.3,243.3 393.7,225.0 424.0,280.0 454.3,225.0 484.7,261.7 515.0,280.0 545.3,249.4 575.7,212.8 606.0,231.1 636.3,194.4 666.7,280.0 697.0,176.1 727.3,280.0 757.7,170.0 788.0,176.1 818.3,78.3 848.7,200.6 879.0,194.4 909.3,261.7 939.7,280.0 970.0,267.8" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="60.0,280 60.0,273.9 90.3,280.0 120.7,280.0 151.0,267.8 181.3,194.4 211.7,194.4 242.0,188.3 272.3,267.8 302.7,280.0 333.0,231.1 363.3,243.3 393.7,225.0 424.0,280.0 454.3,225.0 484.7,261.7 515.0,280.0 545.3,249.4 575.7,212.8 606.0,231.1 636.3,194.4 666.7,280.0 697.0,176.1 727.3,280.0 757.7,170.0 788.0,176.1 818.3,78.3 848.7,200.6 879.0,194.4 909.3,261.7 939.7,280.0 970.0,261.7 970.0,280" fill="url(#area)"/>
+  <polyline points="60.0,273.9 90.3,280.0 120.7,280.0 151.0,267.8 181.3,194.4 211.7,194.4 242.0,188.3 272.3,267.8 302.7,280.0 333.0,231.1 363.3,243.3 393.7,225.0 424.0,280.0 454.3,225.0 484.7,261.7 515.0,280.0 545.3,249.4 575.7,212.8 606.0,231.1 636.3,194.4 666.7,280.0 697.0,176.1 727.3,280.0 757.7,170.0 788.0,176.1 818.3,78.3 848.7,200.6 879.0,194.4 909.3,261.7 939.7,280.0 970.0,261.7" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="60.0" cy="273.9" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>1 on 05 Nov 2026</title></circle>
   <circle cx="90.3" cy="280.0" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>0 on 06 Nov 2026</title></circle>
   <circle cx="120.7" cy="280.0" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>0 on 07 Nov 2026</title></circle>
@@ -84,8 +84,8 @@
   <circle cx="879.0" cy="194.4" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>14 on 02 Dec 2026</title></circle>
   <circle cx="909.3" cy="261.7" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>3 on 03 Dec 2026</title></circle>
   <circle cx="939.7" cy="280.0" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>0 on 04 Dec 2026</title></circle>
-  <circle cx="970.0" cy="267.8" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>2 on 05 Dec 2026</title></circle>
-  <text x="970" y="35" class="small" text-anchor="end">05 Nov – 05 Dec 2026 · 238 contributions</text>
+  <circle cx="970.0" cy="261.7" r="4.5" fill="#0b1220" stroke="#2dd4bf" stroke-width="2.5"><title>3 on 05 Dec 2026</title></circle>
+  <text x="970" y="35" class="small" text-anchor="end">05 Nov – 05 Dec 2026 · 239 contributions</text>
   <text x="515" y="326" class="small" text-anchor="middle">Days</text>
   <text x="18" y="170" class="small" text-anchor="middle" transform="rotate(-90 18 170)">Contributions</text>
 </svg>

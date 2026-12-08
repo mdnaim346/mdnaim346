@@ -28,6 +28,10 @@ Engineering and enjoy competitive programming.
 
 ### Education
 
+<details>
+<summary><b>Academic qualifications</b></summary>
+<br/>
+
 | Degree / exam | Institution | Year | Result | Scholarship |
 |---|---|---|---|---|
 | **B.Sc. in Computer Science and Engineering** | Pabna University of Science and Technology | 2025 | CGPA 3.62 / 4.00 | |
@@ -35,6 +39,8 @@ Engineering and enjoy competitive programming.
 | Secondary School Certificate (SSC) | Nachole Upazilla School | 2017 | GPA 5.00 | Dutch-Bangla Bank Scholarship |
 | Junior School Certificate (JSC) | | | GPA 5.00 | Talent Pool Scholarship |
 | Primary School Certificate (PSC) | | | GPA 5.00 | Talent Pool Scholarship |
+
+</details>
 
 <details>
 <summary><b>Programming contests</b></summary>

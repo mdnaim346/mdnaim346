@@ -28,8 +28,13 @@ Engineering and enjoy competitive programming.
 
 ### Education
 
-**B.Sc. in Computer Science and Engineering**<br/>
-Pabna University of Science and Technology (PUST) · Graduated Aug 2025 · CGPA 3.62 / 4.00
+| Degree / exam | Institution | Year | Result | Scholarship |
+|---|---|---|---|---|
+| **B.Sc. in Computer Science and Engineering** | Pabna University of Science and Technology | 2025 | CGPA 3.62 / 4.00 | |
+| Higher Secondary Certificate (HSC) | Nachole Govt. College | 2019 | GPA 5.00 | Dutch-Bangla Bank Scholarship |
+| Secondary School Certificate (SSC) | Nachole Upazilla School | 2017 | GPA 5.00 | Dutch-Bangla Bank Scholarship |
+| Junior School Certificate (JSC) | | | GPA 5.00 | Talent Pool Scholarship |
+| Primary School Certificate (PSC) | | | GPA 5.00 | Talent Pool Scholarship |
 
 <details>
 <summary><b>Programming contests</b></summary>

@@ -26,6 +26,30 @@ Engineering and enjoy competitive programming.
 
 ---
 
+### Education
+
+**B.Sc. in Computer Science and Engineering**<br/>
+Pabna University of Science and Technology (PUST) · Graduated Aug 2025 · CGPA 3.62 / 4.00
+
+<details>
+<summary><b>Programming contests</b></summary>
+<br/>
+
+| Result | Contest | Year |
+|---|---|---|
+| Champion | Intra-University Programming Contest | 2022 |
+| Champion | Solver Green Programming Contest 2.0 | 2024 |
+| 1st Runner-Up | Solver Green Programming Contest 1.0 | 2023 |
+| 2nd Runner-Up | IEEE Day Programming Contest | 2024 |
+| 6th Position | Rajshahi Math Olympiad | 2023 |
+| Rank 148 | National Collegiate Programming Contest (NCPC), JU 2023 | 2023 |
+
+900+ problems solved on Codeforces, CodeChef, LeetCode, UVa, HackerRank, LightOJ and CSES.
+
+</details>
+
+---
+
 ### Tech Stack
 
 <img src="https://img.shields.io/badge/Odoo-16%20%7C%2017%20%7C%2019-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo 16, 17 and 19"/> <img src="https://img.shields.io/badge/OWL%20JS-875A7B?style=flat-square" alt="OWL JS"/> <img src="https://img.shields.io/badge/QWeb-5C4B8B?style=flat-square" alt="QWeb"/> <img src="https://img.shields.io/badge/REST%20API-0F766E?style=flat-square" alt="REST API"/> <img src="https://img.shields.io/badge/Sales%20%C2%B7%20MRP%20%C2%B7%20Inventory%20%C2%B7%20Purchase-334155?style=flat-square" alt="ERP domains"/>

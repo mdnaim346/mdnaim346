@@ -389,6 +389,7 @@
   <rect x="768" y="90" width="11" height="11" rx="2" fill="#0e4d47"><title>8 on 08 Dec 2026</title></rect>
   <rect x="768" y="104" width="11" height="11" rx="2" fill="#0e4d47"><title>2 on 09 Dec 2026</title></rect>
   <rect x="768" y="118" width="11" height="11" rx="2" fill="#0e4d47"><title>6 on 10 Dec 2026</title></rect>
+  <rect x="768" y="132" width="11" height="11" rx="2" fill="#161f2e"><title>0 on 11 Dec 2026</title></rect>
   <text x="32" y="85" class="small" text-anchor="end">Mon</text>
   <text x="32" y="113" class="small" text-anchor="end">Wed</text>
   <text x="32" y="141" class="small" text-anchor="end">Fri</text>

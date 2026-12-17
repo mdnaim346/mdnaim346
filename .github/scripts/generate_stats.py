@@ -136,17 +136,89 @@ def calendar_days(user):
             for week in weeks for day in week['contributionDays']]
 
 
+def fetch_all_days():
+    """Every day since the account was created; the API returns at most one year per query."""
+    def query(text):
+        request = urllib.request.Request(
+            'https://api.github.com/graphql',
+            data=json.dumps({'query': text, 'variables': {'login': USER}}).encode(),
+            headers={'Authorization': f'bearer {TOKEN}', 'Content-Type': 'application/json'},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.load(response)
+        if payload.get('errors'):
+            raise SystemExit(f"GitHub API error: {payload['errors']}")
+        return payload['data']['user']
+
+    years = query('query($login: String!) { user(login: $login) { contributionsCollection { contributionYears } } }')
+    fields = ' '.join(
+        f'y{year}: contributionsCollection(from: "{year}-01-01T00:00:00Z", to: "{year}-12-31T23:59:59Z") '
+        '{ contributionCalendar { weeks { contributionDays { date contributionCount } } } }'
+        for year in years['contributionsCollection']['contributionYears'])
+    data = query(f'query($login: String!) {{ user(login: $login) {{ {fields} }} }}')
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).date()  # Dhaka
+    days = {dt.date.fromisoformat(day['date']): day['contributionCount']
+            for year in data.values() for week in year['contributionCalendar']['weeks']
+            for day in week['contributionDays']}
+    return sorted((date, count) for date, count in days.items() if date <= today)
+
+
+def streaks(days):
+    """Return (current, longest), each as (length, first day, last day)."""
+    longest = current = (0, None, None)
+    for index, (date, count) in enumerate(days):
+        if count:
+            current = (current[0] + 1, current[1] or date, date)
+            longest = max(longest, current, key=lambda item: item[0])
+        elif index < len(days) - 1:  # today may still get a contribution
+            current = (0, None, None)
+    return current, longest
+
+
+def streak_svg(days, t):
+    width, height = 640, 206
+    current, longest = streaks(days)
+    first = next(date for date, count in days if count)
+
+    def span(streak):
+        if not streak[0]:
+            return 'Contribute today to start'
+        if streak[1] == streak[2]:
+            return f'{streak[1].day} {streak[1]:%b}'
+        return f'{streak[1].day} {streak[1]:%b} to {streak[2].day} {streak[2]:%b}'
+
+    style = """
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.8s ease-in-out infinite; }
+@keyframes flick { 50% { transform: scale(1.08, .94); } }
+@media (prefers-reduced-motion: reduce) { .flame { animation: none; } }
+"""
+    body = [panel(t, width, height)]
+    for x in (213, 427):
+        body.append(f'<line x1="{x}" x2="{x}" y1="32" y2="{height - 32}" stroke="{t["line"]}"/>')
+    sides = ((107, fmt(sum(count for _date, count in days)), 'Total contributions', f'Since {first.day} {first:%b %Y}'),
+             (533, longest[0], 'Longest streak', span(longest)))
+    for x, value, label, note in sides:
+        body.append(txt(x, 92, 34, t['text'], value, 800, 'middle'))
+        body.append(txt(x, 124, 16, t['text'], label, 600, 'middle'))
+        body.append(txt(x, 150, 13.5, t['muted'], note, 400, 'middle'))
+    body.append(f'<circle cx="320" cy="80" r="43" fill="none" stroke="{t["accent"]}" stroke-width="5"/>')
+    body.append(f'<circle cx="320" cy="37" r="17" fill="{t["bg"]}"/>')
+    body.append(f'<path class="flame" fill="{t["warm"]}" d="M320 20c1 6 10 10 10 19a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 5 3 5 3-4 1-9 3-15z"/>')
+    body.append(txt(320, 92, 34, t['text'], current[0], 800, 'middle'))
+    body.append(txt(320, 152, 16, t['title'], 'Current streak', 700, 'middle'))
+    body.append(txt(320, 176, 13.5, t['muted'], span(current), 400, 'middle'))
+    return svg(width, height, f'Current streak {current[0]} days, longest streak {longest[0]} days', style, body)
+
+
 def stats_svg(user, t):
     days = calendar_days(user)
-    longest = run = 0
-    for _date, count in days:
-        run = run + 1 if count else 0
-        longest = max(longest, run)
+    total = sum(count for _date, count in days)
+    active = sum(1 for _date, count in days if count)
     best_date, best = max(days, key=lambda item: item[1])
     rows = [
-        ('Contributions', fmt(sum(count for _date, count in days))),
-        ('Active days', fmt(sum(1 for _date, count in days if count))),
-        ('Longest streak', f'{longest} days'),
+        ('Contributions', fmt(total)),
+        ('Active days', fmt(active)),
+        ('Average per active day', f'{total / max(1, active):.1f}'),
         ('Busiest day', f'{best} on {best_date.day} {best_date:%b}'),
         ('Public repositories', fmt(user['repositories']['totalCount'])),
     ]
@@ -340,6 +412,7 @@ def project_svg(project, repo, t):
 
 def main():
     user = fetch()
+    all_days = fetch_all_days()
     repos = fetch_repos([project['repo'] for project in PROJECTS])
     (OUT / 'projects').mkdir(parents=True, exist_ok=True)
     for theme, t in THEMES.items():
@@ -349,6 +422,7 @@ def main():
             'fact-champion': fact_svg(t, '2×', 'contest champion'),
             'fact-odoo': fact_svg(t, '16, 17, 19', 'Odoo versions'),
             'fact-degree': fact_svg(t, 'B.Sc.', 'Computer Science'),
+            'streak': streak_svg(all_days, t),
             'stats': stats_svg(user, t),
             'languages': languages_svg(user, t),
             'activity': activity_svg(user, t),

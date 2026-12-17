@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="206" viewBox="0 0 640 206" role="img" aria-label="Current streak 1 days, longest streak 10 days">
+<style>text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.8s ease-in-out infinite; }
+@keyframes flick { 50% { transform: scale(1.08, .94); } }
+@media (prefers-reduced-motion: reduce) { .flame { animation: none; } }
+</style>
+<rect x="0.5" y="0.5" rx="10" width="639" height="205" fill="#ffffff" stroke="#d1d9e0"/>
+<line x1="213" x2="213" y1="32" y2="174" stroke="#e5e9ed"/>
+<line x1="427" x2="427" y1="32" y2="174" stroke="#e5e9ed"/>
+<text x="107.0" y="92.0" font-size="34" font-weight="800" fill="#1f2937" text-anchor="middle">1,209</text>
+<text x="107.0" y="124.0" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle">Total contributions</text>
+<text x="107.0" y="150.0" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="middle">Since 8 Apr 2025</text>
+<text x="533.0" y="92.0" font-size="34" font-weight="800" fill="#1f2937" text-anchor="middle">10</text>
+<text x="533.0" y="124.0" font-size="16" font-weight="600" fill="#1f2937" text-anchor="middle">Longest streak</text>
+<text x="533.0" y="150.0" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="middle">23 Apr to 2 May</text>
+<circle cx="320" cy="80" r="43" fill="none" stroke="#0d9488" stroke-width="5"/>
+<circle cx="320" cy="37" r="17" fill="#ffffff"/>
+<path class="flame" fill="#b45309" d="M320 20c1 6 10 10 10 19a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 5 3 5 3-4 1-9 3-15z"/>
+<text x="320.0" y="92.0" font-size="34" font-weight="800" fill="#1f2937" text-anchor="middle">1</text>
+<text x="320.0" y="152.0" font-size="16" font-weight="700" fill="#0f766e" text-anchor="middle">Current streak</text>
+<text x="320.0" y="176.0" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="middle">17 Dec</text>
+</svg>

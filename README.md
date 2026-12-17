@@ -47,9 +47,11 @@ demand to the finished product in the warehouse. Before that I built Odoo 17 mod
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="generated/activity-dark.svg"/><img src="generated/activity-light.svg" width="100%" alt="Daily contributions for the last 31 days"/></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/streak-dark.svg"/><img src="generated/streak-light.svg" width="640" alt="Contribution streak: total contributions, current streak and longest streak"/></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="generated/stats-dark.svg"/><img src="generated/stats-light.svg" width="412" alt="GitHub activity in the last 12 months"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="generated/languages-dark.svg"/><img src="generated/languages-light.svg" width="412" alt="Languages in public repositories"/></picture>
 
-<sub>These cards update every day.</sub>
+<sub>These cards update every few hours.</sub>
 
 </div>
 

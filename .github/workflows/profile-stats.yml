@@ -2,7 +2,7 @@ name: Profile stats
 
 on:
   schedule:
-    - cron: '30 0 * * *'  # every day at 00:30 UTC
+    - cron: '30 */4 * * *'  # every 4 hours
   workflow_dispatch:
   push:
     branches: [main]

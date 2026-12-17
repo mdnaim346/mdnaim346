@@ -1,11 +1,11 @@
-"""Build the profile stat cards as SVG files from the GitHub GraphQL API.
+"""Build the profile README artwork as SVG files from the GitHub GraphQL API.
 
 Usage: GITHUB_TOKEN=... GH_USER=mdnaim346 python .github/scripts/generate_stats.py
-Writes generated/stats.svg, generated/languages.svg, generated/contributions.svg,
-generated/activity.svg (31 day line graph)
-and one pinned-repo style card per featured project in generated/projects/.
+Every picture is written twice, ``<name>-light.svg`` and ``<name>-dark.svg``, and the
+README picks one with <picture>, so the cards match the reader's GitHub theme.
 Only the Python standard library is used, so the workflow needs no install step.
 """
+import base64
 import datetime as dt
 import json
 import os
@@ -15,15 +15,16 @@ from pathlib import Path
 
 USER = os.environ.get('GH_USER', 'mdnaim346')
 TOKEN = os.environ['GITHUB_TOKEN']
-OUT = Path(__file__).resolve().parents[2] / 'generated'
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'generated'
 
-BG = '#0b1220'
-BORDER = '#1e293b'
-TITLE = '#2dd4bf'
-TEXT = '#e2e8f0'
-MUTED = '#94a3b8'
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-HEAT = ['#161f2e', '#0e4d47', '#0f766e', '#14b8a6', '#5eead4']
+FONT = "-apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
+THEMES = {
+    'light': {'bg': '#ffffff', 'tint': '#e6f5f1', 'border': '#d1d9e0', 'title': '#0f766e', 'accent': '#0d9488',
+              'text': '#1f2937', 'muted': '#59636e', 'warm': '#b45309', 'line': '#e5e9ed'},
+    'dark': {'bg': '#0d1117', 'tint': '#0f2a2a', 'border': '#30363d', 'title': '#5eead4', 'accent': '#2dd4bf',
+             'text': '#e6edf3', 'muted': '#9198a1', 'warm': '#fbbf24', 'line': '#21262d'},
+}
 
 QUERY = """
 query($login: String!) {
@@ -68,161 +69,203 @@ def fetch():
     return payload['data']['user']
 
 
-def card(width, height, title, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title)}">
-  <style>
-    .title {{ font: 600 18px {FONT}; fill: {TITLE}; }}
-    .label {{ font: 400 14px {FONT}; fill: {MUTED}; }}
-    .value {{ font: 700 14px {FONT}; fill: {TEXT}; }}
-    .big {{ font: 800 30px {FONT}; fill: {TEXT}; }}
-    .small {{ font: 400 11px {FONT}; fill: {MUTED}; }}
-  </style>
-  <rect x="0.5" y="0.5" rx="10" width="{width - 1}" height="{height - 1}" fill="{BG}" stroke="{BORDER}"/>
-  <text x="25" y="35" class="title">{escape(title)}</text>
-{body}
-</svg>
-"""
+
+def svg(width, height, label, style, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label)}">\n'
+            f'<style>text {{ font-family: {FONT}; }}\n{style}</style>\n' + '\n'.join(body) + '\n</svg>\n')
+
+
+def panel(t, width, height, fill=None):
+    return (f'<rect x="0.5" y="0.5" rx="10" width="{width - 1}" height="{height - 1}" '
+            f'fill="{fill or t["bg"]}" stroke="{t["border"]}"/>')
+
+
+def txt(x, y, size, fill, value, weight=400, anchor='start'):
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+            f'text-anchor="{anchor}">{escape(str(value))}</text>')
 
 
 def fmt(number):
     return f'{number:,}'
 
 
-def stats_svg(user):
-    contrib = user['contributionsCollection']
-    repos = user['repositories']
-    stars = sum(node['stargazerCount'] for node in repos['nodes'])
+FLOW = ['Demand', 'Batch plan', 'Semi-finished', 'Production', 'Packaging', 'Warehouse']
+
+
+def hero_svg(t):
+    """Name banner; the line below is the production flow of the ERP."""
+    width, height, left, right, y, seconds = 846, 290, 80, 766, 216, 7
+    step = (right - left) / (len(FLOW) - 1)
+    avatar = base64.b64encode((ROOT / 'images' / 'avatar-hero.png').read_bytes()).decode()
+    style = f"""
+.pulse {{ animation: run {seconds}s linear infinite; }}
+.halo {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: lit {seconds}s ease-out infinite; }}
+@keyframes run {{ 0% {{ transform: translateX(0); opacity: 1; }} 88% {{ transform: translateX({right - left}px); opacity: 1; }}
+  93%, 100% {{ transform: translateX({right - left}px); opacity: 0; }} }}
+@keyframes lit {{ 0% {{ opacity: .55; transform: scale(.6); }} 16%, 100% {{ opacity: 0; transform: scale(1.5); }} }}
+@media (prefers-reduced-motion: reduce) {{ .pulse, .halo {{ animation: none; }} }}
+"""
+    body = [f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["tint"]}"/>'
+            f'<stop offset="0.75" stop-color="{t["bg"]}"/></linearGradient></defs>',
+            panel(t, width, height, 'url(#g)'),
+            txt(40, 86, 50, t['text'], 'Naim Reza', 800),
+            txt(40, 122, 21, t['title'], 'Odoo Developer and Python Backend Engineer', 600),
+            txt(40, 151, 16, t['muted'], 'Building sales and manufacturing ERP at Betopia Group, Dhaka'),
+            f'<image x="662" y="24" width="144" height="144" href="data:image/png;base64,{avatar}"/>',
+            f'<line x1="{left}" y1="{y}" x2="{right}" y2="{y}" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="2"/>']
+    for index, name in enumerate(FLOW):
+        x = left + index * step
+        delay = index * seconds * 0.88 / (len(FLOW) - 1)
+        body.append(f'<circle class="halo" style="animation-delay:{delay:.2f}s" cx="{x:.1f}" cy="{y}" r="18" fill="{t["accent"]}"/>')
+        body.append(f'<circle cx="{x:.1f}" cy="{y}" r="8" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="3"/>')
+        body.append(txt(x, y + 36, 15, t['text'], name, 600, 'middle'))
+    body.append(f'<circle class="pulse" cx="{left}" cy="{y}" r="5" fill="{t["warm"]}"/>')
+    return svg(width, height, 'Naim Reza, Odoo Developer and Python Backend Engineer', style, body)
+
+
+def fact_svg(t, value, label):
+    return svg(160, 80, f'{value} {label}', '', [
+        panel(t, 160, 80), txt(80, 39, 25, t['title'], value, 800, 'middle'),
+        txt(80, 62, 13.5, t['muted'], label, 400, 'middle')])
+
+
+def calendar_days(user):
+    weeks = user['contributionsCollection']['contributionCalendar']['weeks']
+    return [(dt.date.fromisoformat(day['date']), day['contributionCount'])
+            for week in weeks for day in week['contributionDays']]
+
+
+def stats_svg(user, t):
+    days = calendar_days(user)
+    longest = run = 0
+    for _date, count in days:
+        run = run + 1 if count else 0
+        longest = max(longest, run)
+    best_date, best = max(days, key=lambda item: item[1])
     rows = [
-        ('Commits (last year)', contrib['totalCommitContributions']),
-        ('Pull requests', contrib['totalPullRequestContributions']),
-        ('Issues', contrib['totalIssueContributions']),
-        ('Private contributions', contrib['restrictedContributionsCount']),
-        ('Public repositories', repos['totalCount']),
-        ('Stars earned', stars),
+        ('Contributions', fmt(sum(count for _date, count in days))),
+        ('Active days', fmt(sum(1 for _date, count in days if count))),
+        ('Longest streak', f'{longest} days'),
+        ('Busiest day', f'{best} on {best_date.day} {best_date:%b}'),
+        ('Public repositories', fmt(user['repositories']['totalCount'])),
     ]
-    body = []
+    body = [panel(t, 412, 212), txt(22, 36, 17, t['title'], 'The last 12 months', 700)]
     for index, (label, value) in enumerate(rows):
-        y = 68 + index * 22
-        body.append(f'  <circle cx="31" cy="{y - 5}" r="3.5" fill="{TITLE}"/>')
-        body.append(f'  <text x="44" y="{y}" class="label">{label}</text>')
-        body.append(f'  <text x="290" y="{y}" class="value" text-anchor="end">{fmt(value)}</text>')
-    total = contrib['contributionCalendar']['totalContributions']
-    body.append(f"""  <g transform="translate(395 112)">
-    <circle r="52" fill="none" stroke="{BORDER}" stroke-width="8"/>
-    <circle r="52" fill="none" stroke="{TITLE}" stroke-width="8" stroke-linecap="round"
-            stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90)" opacity="0.9"/>
-    <text y="8" class="big" text-anchor="middle">{fmt(total)}</text>
-    <text y="30" class="small" text-anchor="middle">contributions</text>
-  </g>""")
-    return card(495, 205, f"{user['name'] or USER}'s GitHub Stats", '\n'.join(body))
+        y = 70 + index * 29
+        if index:
+            body.append(f'<line x1="22" x2="390" y1="{y - 20}" y2="{y - 20}" stroke="{t["line"]}"/>')
+        body.append(txt(22, y, 14.5, t['muted'], label))
+        body.append(txt(390, y, 14.5, t['text'], value, 700, 'end'))
+    return svg(412, 212, 'GitHub activity in the last 12 months', '', body)
 
 
-def languages_svg(user):
-    totals = {}
-    colors = {}
+def languages_svg(user, t):
+    totals, colors = {}, {}
     for repo in user['repositories']['nodes']:
         for edge in repo['languages']['edges']:
             name = edge['node']['name']
             totals[name] = totals.get(name, 0) + edge['size']
-            colors[name] = edge['node']['color'] or MUTED
-    top = sorted(totals.items(), key=lambda item: item[1], reverse=True)[:8]
-    grand = sum(size for _name, size in top) or 1
-    body = ['  <defs><clipPath id="bar"><rect x="25" y="52" width="445" height="10" rx="5"/></clipPath></defs>',
-            '  <g clip-path="url(#bar)">']
-    x = 25.0
+            colors[name] = edge['node']['color'] or t['muted']
+    grand = sum(totals.values()) or 1
+    top = sorted(totals.items(), key=lambda item: item[1], reverse=True)[:6]
+    body = [panel(t, 412, 212), txt(22, 36, 17, t['title'], 'Languages in public repositories', 700),
+            '<defs><clipPath id="bar"><rect x="22" y="56" width="368" height="12" rx="6"/></clipPath></defs>',
+            f'<g clip-path="url(#bar)"><rect x="22" y="56" width="368" height="12" fill="{t["line"]}"/>']
+    x = 22.0
     for name, size in top:
-        width = 445 * size / grand
-        body.append(f'    <rect x="{x:.2f}" y="52" width="{width + 0.5:.2f}" height="10" fill="{colors[name]}"/>')
+        width = 368 * size / grand
+        body.append(f'<rect x="{x:.2f}" y="56" width="{width:.2f}" height="12" fill="{colors[name]}"/>')
         x += width
-    body.append('  </g>')
+    body.append('</g>')
     for index, (name, size) in enumerate(top):
-        col, row = index % 2, index // 2
-        cx, cy = 30 + col * 225, 92 + row * 26
-        body.append(f'  <circle cx="{cx}" cy="{cy - 4}" r="5" fill="{colors[name]}"/>')
-        body.append(f'  <text x="{cx + 12}" y="{cy}" class="value">{escape(name)}</text>')
-        body.append(f'  <text x="{cx + 190}" y="{cy}" class="label" text-anchor="end">{size * 100 / grand:.1f}%</text>')
-    return card(495, 205, 'Most Used Languages', '\n'.join(body))
+        cx, cy = 28 + (index % 2) * 194, 104 + (index // 2) * 36
+        body.append(f'<circle cx="{cx}" cy="{cy - 5}" r="5.5" fill="{colors[name]}"/>')
+        body.append(txt(cx + 14, cy, 14.5, t['text'], name, 600))
+        body.append(txt(cx + 168, cy, 14.5, t['muted'], f'{size * 100 / grand:.1f}%', 400, 'end'))
+    return svg(412, 212, 'Languages in public repositories', '', body)
 
 
-def contributions_svg(user):
-    calendar = user['contributionsCollection']['contributionCalendar']
-    weeks = calendar['weeks']
-    cell, gap, left, top = 11, 3, 40, 62
-    width = left + len(weeks) * (cell + gap) + 20
-    height = top + 7 * (cell + gap) + 40
-    peak = max((day['contributionCount'] for week in weeks for day in week['contributionDays']), default=0) or 1
+def activity_svg(user, t, days=31):
+    """Line graph of daily contributions for the last ``days`` days."""
+    points = calendar_days(user)
+    if not points[-1][1]:
+        points.pop()  # today has no contributions yet
+    points = points[-days:]
+    width, height, left, right, top, bottom = 846, 290, 50, 40, 66, 44
+    plot_w, plot_h = width - left - right, height - top - bottom
+    peak = max(count for _date, count in points)
+    step = max(1, -(-peak // 4))
+    base = top + plot_h
 
-    def level(count):
-        if count == 0:
-            return 0
-        return min(4, 1 + int(3 * count / peak))
+    def px(index):
+        return left + plot_w * index / (len(points) - 1)
 
-    body = []
-    last_month = None
-    for w, week in enumerate(weeks):
-        x = left + w * (cell + gap)
-        for day in week['contributionDays']:
-            date = dt.date.fromisoformat(day['date'])
-            y = top + ((date.weekday() + 1) % 7) * (cell + gap)
-            body.append(f'  <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{HEAT[level(day["contributionCount"])]}">'
-                        f'<title>{day["contributionCount"]} on {date:%d %b %Y}</title></rect>')
-        first = dt.date.fromisoformat(week['contributionDays'][0]['date'])
-        if first.month != last_month and first.day <= 7 and w < len(weeks) - 1:
-            body.append(f'  <text x="{x}" y="{top - 8}" class="small">{first:%b}</text>')
-            last_month = first.month
-    for row, name in ((1, 'Mon'), (3, 'Wed'), (5, 'Fri')):
-        body.append(f'  <text x="{left - 8}" y="{top + row * (cell + gap) + 9}" class="small" text-anchor="end">{name}</text>')
-    legend_x = width - 20 - 5 * (cell + gap) - 70
-    body.append(f'  <text x="{legend_x}" y="{height - 14}" class="small">Less</text>')
-    for index, color in enumerate(HEAT):
-        body.append(f'  <rect x="{legend_x + 30 + index * (cell + gap)}" y="{height - 24}" width="{cell}" height="{cell}" rx="2" fill="{color}"/>')
-    body.append(f'  <text x="{legend_x + 34 + 5 * (cell + gap)}" y="{height - 14}" class="small">More</text>')
-    body.append(f'  <text x="25" y="{height - 14}" class="small">{fmt(calendar["totalContributions"])} contributions in the last year</text>')
-    return card(width, height, 'Contribution Calendar', '\n'.join(body))
+    def py(count):
+        return base - plot_h * count / (step * 4)
+
+    total = sum(count for _date, count in points)
+    body = [f'<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="{t["accent"]}" stop-opacity="0.32"/>'
+            f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></linearGradient></defs>',
+            panel(t, width, height), txt(22, 36, 17, t['title'], 'Daily contributions', 700),
+            txt(width - 22, 36, 14, t['muted'], f'{fmt(total)} in the last {days} days', 400, 'end')]
+    for tick in range(5):
+        y = py(step * tick)
+        body.append(f'<line x1="{left}" x2="{width - right}" y1="{y:.1f}" y2="{y:.1f}" stroke="{t["line"]}"/>')
+        body.append(txt(left - 10, y + 4, 12, t['muted'], step * tick, 400, 'end'))
+    for index in range(0, len(points), 5):
+        date = points[index][0]
+        body.append(txt(px(index), base + 24, 12, t['muted'], f'{date.day} {date:%b}', 400, 'middle'))
+    line = ' '.join(f'{px(i):.1f},{py(count):.1f}' for i, (_date, count) in enumerate(points))
+    body.append(f'<polygon points="{left},{base} {line} {width - right},{base}" fill="url(#area)"/>')
+    body.append(f'<polyline points="{line}" fill="none" stroke="{t["accent"]}" stroke-width="2.5" stroke-linejoin="round"/>')
+    for index, (_date, count) in enumerate(points):
+        body.append(f'<circle cx="{px(index):.1f}" cy="{py(count):.1f}" r="3.5" fill="{t["bg"]}" stroke="{t["accent"]}" stroke-width="2"/>')
+    if peak:
+        top_index = max(range(len(points)), key=lambda i: points[i][1])
+        body.append(f'<circle cx="{px(top_index):.1f}" cy="{py(peak):.1f}" r="5" fill="{t["warm"]}"/>')
+        body.append(txt(px(top_index), py(peak) - 10, 13, t['warm'], peak, 700, 'middle'))
+    return svg(width, height, f'Daily contributions for the last {days} days', '', body)
 
 
-# Featured projects shown as pinned-repo cards. ``repo`` None means private client work.
+# Featured projects. ``repo`` None means private client work.
 PROJECTS = [
-    {'slug': 'akboria-erp', 'title': 'Akboria ERP', 'repo': None, 'badge': 'Current',
-     'language': ('Python', '#3572A5'),
-     'desc': 'Production Odoo 19 ERP for a food manufacturing group: '
-             'multi-step production, lot tracing, QC and sales APIs.',
-     'tech': 'Odoo 19 · OWL JS · PostgreSQL · REST API'},
-    {'slug': 'school-management', 'title': 'School Management', 'repo': 'SchoolManagement--ODOO-', 'badge': 'New',
-     'desc': 'School ERP on Odoo 19: attendance, exams with GPA, report '
-             'cards, promotion, SMS and a parent portal.',
-     'tech': 'Odoo 19 · OWL JS · QWeb · 41 tests'},
-    {'slug': 'smart-manufacturing-control', 'title': 'Smart Manufacturing Control', 'repo': None, 'badge': 'Current',
+    {'slug': 'akboria-erp', 'title': 'Akboria ERP', 'repo': None, 'language': ('Python', '#3572A5'),
+     'icon': 'M3 21V10l6 4v-4l6 4V4h5v17z M8 18h2 M14 18h2',
+     'desc': 'Food manufacturing from demand to warehouse, with lot tracing, quality control and sales APIs.',
+     'tech': 'Odoo 19, OWL JS, PostgreSQL'},
+    {'slug': 'school-management', 'title': 'School Management', 'repo': 'SchoolManagement--ODOO-',
+     'icon': 'M2 9l10-5 10 5-10 5z M6 11.5V17c3 2.5 9 2.5 12 0v-5.5 M22 9v6',
+     'desc': 'Attendance, exams with GPA, report cards, promotion, SMS and a parent portal. 41 tests.',
+     'tech': 'Odoo 19, OWL JS, QWeb'},
+    {'slug': 'smart-manufacturing-control', 'title': 'Smart Manufacturing Control', 'repo': None,
      'language': ('Dart', '#00B4AB'),
-     'desc': 'Flutter app for the factory floor on Odoo 19: batch plans, '
-             'work orders, stock by lot and requisitions.',
-     'tech': 'Flutter · Riverpod · Odoo 19'},
+     'icon': 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M9 12l2 2 4-4 M11 19h2',
+     'desc': 'Factory floor app on Odoo 19: batch plans, work orders, stock by lot and requisitions.',
+     'tech': 'Flutter, Riverpod, Odoo 19'},
     {'slug': 'online-training-academy', 'title': 'Online Training Academy', 'repo': 'Online-Training-Academy',
-     'desc': 'Training platform: courses, enrollment, attendance, Stripe payments, '
-             'certificates and a student portal.',
-     'tech': 'Odoo 17 · OWL JS · QWeb · Stripe'},
+     'icon': 'M3 4h18v12H3z M10 7.5v5l4.5-2.5z M8 20h8 M12 16v4',
+     'desc': 'Courses, enrollment, attendance, Stripe payments, certificates and a student portal.',
+     'tech': 'Odoo 17, OWL JS, Stripe'},
     {'slug': 'copilot-agent', 'title': 'AI Copilot Agent', 'repo': 'Copilot-Agents',
-     'desc': 'Business assistant inside Odoo: a FastAPI service detects intent and Odoo '
-             'answers from live ERP data.',
-     'tech': 'Python · FastAPI · Odoo'},
-    {'slug': 'smart-inventory', 'title': 'AI-Powered Smart Inventory', 'repo': 'Smart-Inventory-System',
-     'desc': 'Spots low stock early, creates restock purchase orders on '
-             'its own and shows demand risk on a dashboard.',
-     'tech': 'Odoo 17 · OWL JS · Purchase'},
+     'icon': 'M5 8h14v11H5z M12 8V4 M9 13v1.5 M15 13v1.5 M2 12v3 M22 12v3',
+     'desc': 'Assistant inside Odoo: a FastAPI service detects intent and Odoo answers from live data.',
+     'tech': 'Python, FastAPI, Odoo'},
+    {'slug': 'smart-inventory', 'title': 'Smart Inventory', 'repo': 'Smart-Inventory-System',
+     'icon': 'M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10',
+     'desc': 'Spots low stock early, creates restock purchase orders and shows demand risk.',
+     'tech': 'Odoo 17, OWL JS, Purchase'},
     {'slug': 'mini-messenger', 'title': 'Real-time Mini Messenger', 'repo': 'Mini-Messenger-App',
-     'desc': 'WhatsApp-style chat inside Odoo: one-to-one and group '
-             'chats, delivered instantly through the bus.',
-     'tech': 'Odoo 17 · OWL JS · Bus'},
+     'icon': 'M3 4h18v13H10l-5 4v-4H3z M8 10.5h.01 M12 10.5h.01 M16 10.5h.01',
+     'desc': 'Chat inside Odoo: one-to-one and group messages, delivered instantly through the bus.',
+     'tech': 'Odoo 17, OWL JS, Bus'},
     {'slug': 'enterprise-security-auth', 'title': 'Enterprise Security Auth', 'repo': 'Enterprise-Security-Authentication',
-     'desc': 'OTP login, failed login and session tracking, an audit log and a security '
-             'test console for administrators.',
-     'tech': 'Odoo 17 · QWeb · SCSS'},
+     'icon': 'M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z M9 12l2 2 4-4',
+     'desc': 'One-time password login, failed login and session tracking, and an audit log.',
+     'tech': 'Odoo 17, QWeb, SCSS'},
 ]
 
-ICON_REPO = ('M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5'
-             'h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1'
-             'v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1'
-             '-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z')
 ICON_LOCK = ('M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 '
              '2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25'
              '.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z')
@@ -233,7 +276,6 @@ ICON_FORK = ('M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2
              '0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 '
              '1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 '
              '8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z')
-BADGE_COLORS = {'Current': ('#0f766e', '#ccfbf1'), 'New': ('#7c3aed', '#ede9fe')}
 
 
 def fetch_repos(names):
@@ -266,115 +308,56 @@ def wrap(text, limit):
     return lines + ([line] if line else [])
 
 
-def project_svg(project, repo):
-    width, height = 400, 150
-    private = project['repo'] is None
+def project_svg(project, repo, t):
+    width, height = 412, 158
+    language = project.get('language', ('Python', '#3572A5'))
     if repo and repo.get('primaryLanguage'):
-        language = (repo['primaryLanguage']['name'], repo['primaryLanguage']['color'] or MUTED)
+        language = (repo['primaryLanguage']['name'], repo['primaryLanguage']['color'] or t['muted'])
+    body = [panel(t, width, height),
+            f'<rect x="20" y="20" width="40" height="40" rx="9" fill="{t["tint"]}"/>',
+            f'<path transform="translate(28 28)" d="{project["icon"]}" fill="none" stroke="{t["accent"]}" '
+            'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+            txt(74, 37, 17, t['text'], project['title'], 700),
+            txt(74, 57, 13, t['muted'], project['tech'])]
+    for index, line in enumerate(wrap(project['desc'], 54)):
+        body.append(txt(20, 87 + index * 20, 14, t['text'], line))
+    y = height - 17
+    body.append(f'<circle cx="26" cy="{y - 4.5}" r="5.5" fill="{language[1]}"/>')
+    body.append(txt(38, y, 13, t['muted'], language[0]))
+    if project['repo'] is None:
+        body.append(f'<path transform="translate(112 {y - 12}) scale(0.85)" fill="{t["muted"]}" d="{ICON_LOCK}"/>')
+        body.append(txt(131, y, 13, t['muted'], 'Private client work'))
     else:
-        language = project.get('language', ('Python', '#3572A5'))
-    lines = wrap(project['desc'], 58)[:2]
-    if len(wrap(project['desc'], 58)) > 2:
-        lines[-1] = lines[-1].rstrip('.,') + '…'
-    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(project['title'])}">
-  <style>
-    .t {{ font: 600 16px {FONT}; fill: {TITLE}; }}
-    .d {{ font: 400 13px {FONT}; fill: {TEXT}; }}
-    .m {{ font: 400 12px {FONT}; fill: {MUTED}; }}
-    .b {{ font: 700 10.5px {FONT}; }}
-  </style>
-  <rect x="0.5" y="0.5" rx="8" width="{width - 1}" height="{height - 1}" fill="{BG}" stroke="{BORDER}"/>
-  <path transform="translate(20 20)" fill="{MUTED}" d="{ICON_LOCK if private else ICON_REPO}"/>
-  <text x="44" y="33" class="t">{escape(project['title'])}</text>"""]
-    badge = project.get('badge')
-    if badge:
-        bg, fg = BADGE_COLORS.get(badge, (BORDER, TEXT))
-        bw = 12 + 6.6 * len(badge)
-        parts.append(f'  <rect x="{width - 20 - bw:.1f}" y="18" width="{bw:.1f}" height="20" rx="10" fill="{bg}"/>'
-                     f'<text x="{width - 20 - bw / 2:.1f}" y="32" class="b" fill="{fg}" text-anchor="middle">{badge}</text>')
-    for index, line in enumerate(lines):
-        parts.append(f'  <text x="20" y="{62 + index * 19}" class="d">{escape(line)}</text>')
-    parts.append(f'  <text x="20" y="{62 + len(lines) * 19 + 4}" class="m">{escape(project["tech"])}</text>')
-    y = height - 18
-    parts.append(f'  <circle cx="26" cy="{y - 4}" r="6" fill="{language[1]}"/>'
-                 f'<text x="38" y="{y}" class="m">{escape(language[0])}</text>')
-    x = 38 + 7.2 * len(language[0]) + 22
-    if private:
-        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_LOCK}"/>'
-                     f'<text x="{x + 18:.0f}" y="{y}" class="m">Private client work</text>')
-    else:
-        stars = repo['stargazerCount'] if repo else 0
-        forks = repo['forkCount'] if repo else 0
-        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_STAR}"/>'
-                     f'<text x="{x + 18:.0f}" y="{y}" class="m">{stars}</text>')
-        x += 18 + 8 * len(str(stars)) + 18
-        parts.append(f'  <path transform="translate({x:.0f} {y - 12}) scale(0.8)" fill="{MUTED}" d="{ICON_FORK}"/>'
-                     f'<text x="{x + 18:.0f}" y="{y}" class="m">{forks}</text>')
-    parts.append('</svg>\n')
-    return '\n'.join(parts)
-
-
-def activity_svg(user, days=31):
-    """Line graph of daily contributions for the last ``days`` days."""
-    all_days = [d for week in user['contributionsCollection']['contributionCalendar']['weeks']
-                for d in week['contributionDays']]
-    points = [(dt.date.fromisoformat(d['date']), d['contributionCount']) for d in all_days][-days:]
-    width, height = 1000, 340
-    left, right, top, bottom = 60, 30, 60, 60
-    plot_w, plot_h = width - left - right, height - top - bottom
-    peak = max((count for _date, count in points), default=0)
-    step = max(1, -(-peak // 4))
-    y_max = step * 4 or 4
-
-    def px(index):
-        return left + plot_w * index / max(1, len(points) - 1)
-
-    def py(count):
-        return top + plot_h - plot_h * count / y_max
-
-    body = [f'  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0" stop-color="{TITLE}" stop-opacity="0.35"/>'
-            f'<stop offset="1" stop-color="{TITLE}" stop-opacity="0"/></linearGradient></defs>']
-    for tick in range(5):
-        value = step * tick
-        y = py(value)
-        body.append(f'  <line x1="{left}" y1="{y:.1f}" x2="{width - right}" y2="{y:.1f}" stroke="{BORDER}" stroke-dasharray="4 4"/>')
-        body.append(f'  <text x="{left - 12}" y="{y + 4:.1f}" class="small" text-anchor="end">{value}</text>')
-    for index, (date, _count) in enumerate(points):
-        x = px(index)
-        if index % 2 == 0 or index == len(points) - 1:
-            body.append(f'  <line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top + plot_h}" stroke="{BORDER}" stroke-opacity="0.45"/>')
-            body.append(f'  <text x="{x:.1f}" y="{top + plot_h + 20}" class="small" text-anchor="middle">{date.day}</text>')
-    body.append(f'  <line x1="{left}" y1="{top + plot_h}" x2="{width - right}" y2="{top + plot_h}" stroke="{MUTED}" stroke-opacity="0.6"/>')
-    line = ' '.join(f'{px(i):.1f},{py(c):.1f}' for i, (_d, c) in enumerate(points))
-    area = f'{px(0):.1f},{top + plot_h} {line} {px(len(points) - 1):.1f},{top + plot_h}'
-    body.append(f'  <polygon points="{area}" fill="url(#area)"/>')
-    body.append(f'  <polyline points="{line}" fill="none" stroke="{TITLE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
-    for index, (date, count) in enumerate(points):
-        body.append(f'  <circle cx="{px(index):.1f}" cy="{py(count):.1f}" r="4.5" fill="{BG}" stroke="{TITLE}" stroke-width="2.5">'
-                    f'<title>{count} on {date:%d %b %Y}</title></circle>')
-    first, last = points[0][0], points[-1][0]
-    total = sum(count for _date, count in points)
-    body.append(f'  <text x="{width - right}" y="35" class="small" text-anchor="end">{first:%d %b} – {last:%d %b %Y} · {fmt(total)} contributions</text>')
-    body.append(f'  <text x="{left + plot_w / 2:.0f}" y="{height - 14}" class="small" text-anchor="middle">Days</text>')
-    body.append(f'  <text x="18" y="{top + plot_h / 2:.0f}" class="small" text-anchor="middle" '
-                f'transform="rotate(-90 18 {top + plot_h / 2:.0f})">Contributions</text>')
-    return card(width, height, f"{user['name'] or USER}'s Contribution Graph", '\n'.join(body))
+        x = width - 20
+        for icon, count in ((ICON_FORK, repo and repo['forkCount']), (ICON_STAR, repo and repo['stargazerCount'])):
+            if count:
+                body.append(txt(x, y, 13, t['muted'], count, 400, 'end'))
+                x -= 8 * len(str(count)) + 18
+                body.append(f'<path transform="translate({x} {y - 12}) scale(0.85)" fill="{t["muted"]}" d="{icon}"/>')
+                x -= 14
+    return svg(width, height, f"{project['title']}: {project['desc']}", '', body)
 
 
 def main():
     user = fetch()
-    OUT.mkdir(exist_ok=True)
-    (OUT / 'stats.svg').write_text(stats_svg(user), encoding='utf-8')
-    (OUT / 'languages.svg').write_text(languages_svg(user), encoding='utf-8')
-    (OUT / 'contributions.svg').write_text(contributions_svg(user), encoding='utf-8')
-    (OUT / 'activity.svg').write_text(activity_svg(user), encoding='utf-8')
     repos = fetch_repos([project['repo'] for project in PROJECTS])
-    (OUT / 'projects').mkdir(exist_ok=True)
-    for project in PROJECTS:
-        svg = project_svg(project, repos.get(project['repo']))
-        (OUT / 'projects' / f"{project['slug']}.svg").write_text(svg, encoding='utf-8')
-    print('Wrote', ', '.join(sorted(p.name for p in OUT.rglob('*.svg'))))
+    (OUT / 'projects').mkdir(parents=True, exist_ok=True)
+    for theme, t in THEMES.items():
+        pictures = {
+            'hero': hero_svg(t),
+            'fact-problems': fact_svg(t, '900+', 'problems solved'),
+            'fact-champion': fact_svg(t, '2×', 'contest champion'),
+            'fact-odoo': fact_svg(t, '16, 17, 19', 'Odoo versions'),
+            'fact-degree': fact_svg(t, 'B.Sc.', 'Computer Science'),
+            'stats': stats_svg(user, t),
+            'languages': languages_svg(user, t),
+            'activity': activity_svg(user, t),
+        }
+        for project in PROJECTS:
+            pictures[f"projects/{project['slug']}"] = project_svg(project, repos.get(project['repo']), t)
+        for name, content in pictures.items():
+            (OUT / f'{name}-{theme}.svg').write_text(content, encoding='utf-8')
+    print('Wrote', len(list(OUT.rglob('*.svg'))), 'files')
 
 
 if __name__ == '__main__':

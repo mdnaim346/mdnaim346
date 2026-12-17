@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80" role="img" aria-label="900+ problems solved">
+<style>text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+</style>
+<rect x="0.5" y="0.5" rx="10" width="159" height="79" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="80.0" y="39.0" font-size="25" font-weight="800" fill="#0f766e" text-anchor="middle">900+</text>
+<text x="80.0" y="62.0" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="middle">problems solved</text>
+</svg>

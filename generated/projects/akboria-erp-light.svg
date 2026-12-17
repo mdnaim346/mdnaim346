@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="158" viewBox="0 0 412 158" role="img" aria-label="Akboria ERP: Food manufacturing from demand to warehouse, with lot tracing, quality control and sales APIs.">
+<style>text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+</style>
+<rect x="0.5" y="0.5" rx="10" width="411" height="157" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="20" y="20" width="40" height="40" rx="9" fill="#e6f5f1"/>
+<path transform="translate(28 28)" d="M3 21V10l6 4v-4l6 4V4h5v17z M8 18h2 M14 18h2" fill="none" stroke="#0d9488" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74.0" y="37.0" font-size="17" font-weight="700" fill="#1f2937" text-anchor="start">Akboria ERP</text>
+<text x="74.0" y="57.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Odoo 19, OWL JS, PostgreSQL</text>
+<text x="20.0" y="87.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">Food manufacturing from demand to warehouse, with lot</text>
+<text x="20.0" y="107.0" font-size="14" font-weight="400" fill="#1f2937" text-anchor="start">tracing, quality control and sales APIs.</text>
+<circle cx="26" cy="136.5" r="5.5" fill="#3572A5"/>
+<text x="38.0" y="141.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Python</text>
+<path transform="translate(112 129) scale(0.85)" fill="#59636e" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm8.25 3.5h-8.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25ZM10.5 6V4a2.5 2.5 0 1 0-5 0v2Z"/>
+<text x="131.0" y="141.0" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">Private client work</text>
+</svg>

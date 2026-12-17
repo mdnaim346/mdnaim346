@@ -1,32 +1,59 @@
 <div align="center">
 
-<img src="images/avatar.png" width="150" alt="Naim Reza"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/hero-dark.svg"/><img src="generated/hero-light.svg" width="100%" alt="Naim Reza, Odoo Developer and Python Backend Engineer at Betopia Group, Dhaka. Production flow: demand, batch plan, semi-finished, production, packaging, warehouse."/></picture>
 
-# Naim Reza
-
-**Odoo Developer · Python Backend Engineer**
-
-Building sales and manufacturing ERP on Odoo 19 at Betopia Group · Dhaka, Bangladesh
-
-<a href="https://linkedin.com/in/naim-reza66"><img src="https://img.shields.io/badge/LinkedIn-naim--reza66-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> <a href="mailto:mdnaimreza66@gmail.com"><img src="https://img.shields.io/badge/Email-mdnaimreza66%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a> <a href="https://codeforces.com/profile/Naim_Reza"><img src="https://img.shields.io/badge/Codeforces-Naim__Reza-1F8ACB?style=flat-square&logo=codeforces&logoColor=white" alt="Codeforces"/></a> <a href="https://leetcode.com/u/naim_reza/"><img src="https://img.shields.io/badge/LeetCode-naim__reza-FFA116?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode"/></a> <a href="https://github.com/mdnaim346?tab=followers"><img src="https://img.shields.io/github/followers/mdnaim346?style=flat-square&logo=github&label=Followers&color=0F766E" alt="GitHub followers"/></a> <img src="https://komarev.com/ghpvc/?username=mdnaim346&style=flat-square&color=0F766E&label=Profile%20views" alt="Profile views"/>
+<a href="https://my-portfolio-six-tawny-v8i152t2oz.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0F766E?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a> <a href="https://linkedin.com/in/naim-reza66"><img src="https://img.shields.io/badge/LinkedIn-0F766E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMC40NSAyMC40NWgtMy41NnYtNS41N2MwLTEuMzMtLjAyLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNVY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnpNNS4zNCA3LjQzYTIuMDYgMi4wNiAwIDEgMSAwLTQuMTMgMi4wNiAyLjA2IDAgMCAxIDAgNC4xM003LjEyIDIwLjQ1SDMuNTZWOWgzLjU2eiIvPjwvc3ZnPg%3D%3D&logoColor=white" alt="LinkedIn"/></a> <a href="mailto:mdnaimreza66@gmail.com"><img src="https://img.shields.io/badge/Email-0F766E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a> <a href="https://codeforces.com/profile/Naim_Reza"><img src="https://img.shields.io/badge/Codeforces-0F766E?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces"/></a> <a href="https://leetcode.com/u/naim_reza/"><img src="https://img.shields.io/badge/LeetCode-0F766E?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
 
 </div>
 
----
-
-### About
-
 I build ERP systems, workflow automation and REST APIs with **Odoo, Python, OWL JS and PostgreSQL**.
-At **Betopia Group** I work on the Sales and Manufacturing modules of the **Akboria ERP**: multi-step
-production, lot traceability, quality control and the APIs behind the sales and delivery apps.
-Before that I built Odoo 17 modules at **IT Scholar**. I hold a B.Sc. in Computer Science and
-Engineering and enjoy competitive programming.
+At **Betopia Group** I work on the sales and manufacturing modules of the **Akboria ERP**, from customer
+demand to the finished product in the warehouse. Before that I built Odoo 17 modules at **IT Scholar**.
 
-<img src="https://img.shields.io/badge/Experience-Odoo%20since%202025-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Experience"/> <img src="https://img.shields.io/badge/Problems%20solved-900%2B-0F766E?style=flat-square" alt="900+ problems solved"/> <img src="https://img.shields.io/badge/Champion-Intra--University%20Programming%20Contest-B7791F?style=flat-square" alt="Champion, Intra-University Programming Contest"/> <img src="https://img.shields.io/badge/Champion-Solver%20Green%20Contest%202.0-B7791F?style=flat-square" alt="Champion, Solver Green Programming Contest 2.0"/> <img src="https://img.shields.io/badge/B.Sc.%20CSE-PUST-334155?style=flat-square" alt="B.Sc. in CSE, PUST"/> <img src="https://img.shields.io/badge/Open%20to-collaboration-2DA44E?style=flat-square" alt="Open to collaboration"/>
+<div align="center">
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/fact-problems-dark.svg"/><img src="generated/fact-problems-light.svg" width="160" alt="900+ problems solved"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="generated/fact-champion-dark.svg"/><img src="generated/fact-champion-light.svg" width="160" alt="2 times contest champion"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="generated/fact-odoo-dark.svg"/><img src="generated/fact-odoo-light.svg" width="160" alt="Odoo versions 16, 17 and 19"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="generated/fact-degree-dark.svg"/><img src="generated/fact-degree-light.svg" width="160" alt="B.Sc. in Computer Science, PUST"/></picture>
 
-### Education
+</div>
+
+## Featured projects
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/akboria-erp-dark.svg"/><img src="generated/projects/akboria-erp-light.svg" width="412" alt="Akboria ERP, private client work"/></picture> <a href="https://github.com/mdnaim346/SchoolManagement--ODOO-"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/school-management-dark.svg"/><img src="generated/projects/school-management-light.svg" width="412" alt="School Management"/></picture></a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/smart-manufacturing-control-dark.svg"/><img src="generated/projects/smart-manufacturing-control-light.svg" width="412" alt="Smart Manufacturing Control, private client work"/></picture> <a href="https://github.com/mdnaim346/Online-Training-Academy"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/online-training-academy-dark.svg"/><img src="generated/projects/online-training-academy-light.svg" width="412" alt="Online Training Academy"/></picture></a>
+
+<a href="https://github.com/mdnaim346/Copilot-Agents"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/copilot-agent-dark.svg"/><img src="generated/projects/copilot-agent-light.svg" width="412" alt="AI Copilot Agent"/></picture></a> <a href="https://github.com/mdnaim346/Smart-Inventory-System"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/smart-inventory-dark.svg"/><img src="generated/projects/smart-inventory-light.svg" width="412" alt="Smart Inventory"/></picture></a>
+
+<a href="https://github.com/mdnaim346/Mini-Messenger-App"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/mini-messenger-dark.svg"/><img src="generated/projects/mini-messenger-light.svg" width="412" alt="Real-time Mini Messenger"/></picture></a> <a href="https://github.com/mdnaim346/Enterprise-Security-Authentication"><picture><source media="(prefers-color-scheme: dark)" srcset="generated/projects/enterprise-security-auth-dark.svg"/><img src="generated/projects/enterprise-security-auth-light.svg" width="412" alt="Enterprise Security Authentication"/></picture></a>
+
+</div>
+
+## Tech stack
+
+| Area | What I use |
+|---|---|
+| **ERP** | Odoo 16, 17 and 19, Python ORM, OWL JS, QWeb, XML views |
+| **Domains** | Sales, Manufacturing, Inventory, Purchase |
+| **Backend** | Python, FastAPI, REST API, PostgreSQL, MySQL |
+| **Tools** | Git, GitHub Actions, Linux, Docker, Postman |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,fastapi,js,react,postgres,mysql,cpp,git,githubactions,linux,docker,postman&theme=dark"/><img src="https://skillicons.dev/icons?i=python,fastapi,js,react,postgres,mysql,cpp,git,githubactions,linux,docker,postman&theme=light" alt="Python, FastAPI, JavaScript, React, PostgreSQL, MySQL, C++, Git, GitHub Actions, Linux, Docker, Postman"/></picture>
+
+## Activity
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/activity-dark.svg"/><img src="generated/activity-light.svg" width="100%" alt="Daily contributions for the last 31 days"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/stats-dark.svg"/><img src="generated/stats-light.svg" width="412" alt="GitHub activity in the last 12 months"/></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="generated/languages-dark.svg"/><img src="generated/languages-light.svg" width="412" alt="Languages in public repositories"/></picture>
+
+<sub>These cards update every day.</sub>
+
+</div>
+
+## Education and contests
 
 <details>
 <summary><b>Academic qualifications</b></summary>
@@ -58,53 +85,3 @@ Engineering and enjoy competitive programming.
 900+ problems solved on Codeforces, CodeChef, LeetCode, UVa, HackerRank, LightOJ and CSES.
 
 </details>
-
----
-
-### Tech Stack
-
-<img src="https://img.shields.io/badge/Odoo-16%20%7C%2017%20%7C%2019-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo 16, 17 and 19"/> <img src="https://img.shields.io/badge/OWL%20JS-875A7B?style=flat-square" alt="OWL JS"/> <img src="https://img.shields.io/badge/QWeb-5C4B8B?style=flat-square" alt="QWeb"/> <img src="https://img.shields.io/badge/REST%20API-0F766E?style=flat-square" alt="REST API"/> <img src="https://img.shields.io/badge/Sales%20%C2%B7%20MRP%20%C2%B7%20Inventory%20%C2%B7%20Purchase-334155?style=flat-square" alt="ERP domains"/>
-
-<img src="https://skillicons.dev/icons?i=python,fastapi,js,postgres,mysql,cpp,git,github,linux,docker,vscode,postman&theme=dark" alt="Python, FastAPI, JavaScript, PostgreSQL, MySQL, C++, Git, GitHub, Linux, Docker, VS Code, Postman"/>
-
----
-
-### Featured Projects
-
-<div align="center">
-
-<img src="generated/projects/akboria-erp.svg" width="49%" alt="Akboria ERP"/> <a href="https://github.com/mdnaim346/SchoolManagement--ODOO-"><img src="generated/projects/school-management.svg" width="49%" alt="School Management"/></a>
-
-<img src="generated/projects/smart-manufacturing-control.svg" width="49%" alt="Smart Manufacturing Control"/> <a href="https://github.com/mdnaim346/Online-Training-Academy"><img src="generated/projects/online-training-academy.svg" width="49%" alt="Online Training Academy"/></a>
-
-<a href="https://github.com/mdnaim346/Copilot-Agents"><img src="generated/projects/copilot-agent.svg" width="49%" alt="AI Copilot Agent"/></a> <a href="https://github.com/mdnaim346/Smart-Inventory-System"><img src="generated/projects/smart-inventory.svg" width="49%" alt="AI-Powered Smart Inventory"/></a>
-
-<a href="https://github.com/mdnaim346/Mini-Messenger-App"><img src="generated/projects/mini-messenger.svg" width="49%" alt="Real-time Mini Messenger"/></a> <a href="https://github.com/mdnaim346/Enterprise-Security-Authentication"><img src="generated/projects/enterprise-security-auth.svg" width="49%" alt="Enterprise Security Authentication"/></a>
-
-<sub>Locked projects are private client work.</sub>
-
-</div>
-
----
-
-### Activity
-
-<div align="center">
-
-<img src="generated/activity.svg" width="100%" alt="Contribution activity graph for the last 31 days"/>
-
-<img src="generated/stats.svg" width="49%" alt="GitHub stats"/> <img src="generated/languages.svg" width="49%" alt="Most used languages"/>
-
-<img src="https://streak-stats.demolab.com?user=mdnaim346&background=0B1220&border=1E293B&stroke=1E293B&ring=2DD4BF&fire=F472B6&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=2DD4BF&sideLabels=94A3B8&dates=64748B&border_radius=10&disable_animations=true" width="70%" alt="Contribution streak"/>
-
-<sub>Graphs and stat cards update every day.</sub>
-
-</div>
-
----
-
-<div align="center">
-
-<i>"First, solve the problem. Then, write the code."</i>
-
-</div>

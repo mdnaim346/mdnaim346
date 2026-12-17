@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="290" viewBox="0 0 846 290" role="img" aria-label="Daily contributions for the last 31 days">
+<style>text { font-family: -apple-system, 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+</style>
+<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity="0.32"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<rect x="0.5" y="0.5" rx="10" width="845" height="289" fill="#0d1117" stroke="#30363d"/>
+<text x="22.0" y="36.0" font-size="17" font-weight="700" fill="#5eead4" text-anchor="start">Daily contributions</text>
+<text x="824.0" y="36.0" font-size="14" font-weight="400" fill="#9198a1" text-anchor="end">364 in the last 31 days</text>
+<line x1="50" x2="806" y1="246.0" y2="246.0" stroke="#21262d"/>
+<text x="40.0" y="250.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">0</text>
+<line x1="50" x2="806" y1="201.0" y2="201.0" stroke="#21262d"/>
+<text x="40.0" y="205.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">9</text>
+<line x1="50" x2="806" y1="156.0" y2="156.0" stroke="#21262d"/>
+<text x="40.0" y="160.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">18</text>
+<line x1="50" x2="806" y1="111.0" y2="111.0" stroke="#21262d"/>
+<text x="40.0" y="115.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">27</text>
+<line x1="50" x2="806" y1="66.0" y2="66.0" stroke="#21262d"/>
+<text x="40.0" y="70.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="end">36</text>
+<text x="50.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">16 Nov</text>
+<text x="176.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">21 Nov</text>
+<text x="302.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">26 Nov</text>
+<text x="428.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">1 Dec</text>
+<text x="554.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">6 Dec</text>
+<text x="680.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">11 Dec</text>
+<text x="806.0" y="270.0" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">16 Dec</text>
+<polygon points="50,246 50.0,201.0 75.2,246.0 100.4,201.0 125.6,221.0 150.8,246.0 176.0,211.0 201.2,191.0 226.4,206.0 251.6,176.0 276.8,246.0 302.0,161.0 327.2,246.0 352.4,156.0 377.6,161.0 402.8,71.0 428.0,101.0 453.2,76.0 478.4,161.0 503.6,246.0 528.8,161.0 554.0,241.0 579.2,121.0 604.4,136.0 629.6,206.0 654.8,91.0 680.0,246.0 705.2,231.0 730.4,226.0 755.6,161.0 780.8,216.0 806.0,246.0 806,246" fill="url(#area)"/>
+<polyline points="50.0,201.0 75.2,246.0 100.4,201.0 125.6,221.0 150.8,246.0 176.0,211.0 201.2,191.0 226.4,206.0 251.6,176.0 276.8,246.0 302.0,161.0 327.2,246.0 352.4,156.0 377.6,161.0 402.8,71.0 428.0,101.0 453.2,76.0 478.4,161.0 503.6,246.0 528.8,161.0 554.0,241.0 579.2,121.0 604.4,136.0 629.6,206.0 654.8,91.0 680.0,246.0 705.2,231.0 730.4,226.0 755.6,161.0 780.8,216.0 806.0,246.0" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="50.0" cy="201.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="75.2" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="100.4" cy="201.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="125.6" cy="221.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="150.8" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="176.0" cy="211.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="201.2" cy="191.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="226.4" cy="206.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="251.6" cy="176.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="276.8" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="302.0" cy="161.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="327.2" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="352.4" cy="156.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="377.6" cy="161.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="402.8" cy="71.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="428.0" cy="101.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="453.2" cy="76.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="478.4" cy="161.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="503.6" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="528.8" cy="161.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="554.0" cy="241.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="579.2" cy="121.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="604.4" cy="136.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="629.6" cy="206.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="654.8" cy="91.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="680.0" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="705.2" cy="231.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="730.4" cy="226.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="755.6" cy="161.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="780.8" cy="216.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="806.0" cy="246.0" r="3.5" fill="#0d1117" stroke="#2dd4bf" stroke-width="2"/>
+<circle cx="402.8" cy="71.0" r="5" fill="#fbbf24"/>
+<text x="402.8" y="61.0" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">35</text>
+</svg>

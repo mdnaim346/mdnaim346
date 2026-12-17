@@ -39,7 +39,7 @@ demand to the finished product in the warehouse. Before that I built Odoo 17 mod
 | **Backend** | Python, FastAPI, REST API, PostgreSQL, MySQL |
 | **Tools** | Git, GitHub Actions, Linux, Docker, Postman |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,fastapi,js,react,postgres,mysql,cpp,git,githubactions,linux,docker,postman&theme=dark"/><img src="https://skillicons.dev/icons?i=python,fastapi,js,react,postgres,mysql,cpp,git,githubactions,linux,docker,postman&theme=light" alt="Python, FastAPI, JavaScript, React, PostgreSQL, MySQL, C++, Git, GitHub Actions, Linux, Docker, Postman"/></picture>
+<img src="https://skillicons.dev/icons?i=python,fastapi,js,react,postgres,mysql,cpp,git,githubactions,linux,docker,postman&theme=dark" alt="Python, FastAPI, JavaScript, React, PostgreSQL, MySQL, C++, Git, GitHub Actions, Linux, Docker, Postman"/>
 
 ## Activity
 
